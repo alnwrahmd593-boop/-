@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مؤيد للاسبيرات - المتجر المتكامل</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+    --red: #ff3b3b;
+    --dark-blue: #0f172a;
+    --gold: #ffb400;
+    --glass: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+body {
+    font-family: 'Cairo', sans-serif;
+    margin: 0;
+    background: radial-gradient(circle at top left, #1e293b, #0f172a);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+#loginPage {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at center, #1e293b, #0f172a);
+    display: flex; justify-content: center; align-items: center; z-index: 5000;
+}
+.login-card {
+    background: var(--glass); padding: 30px; border-radius: 25px;
+    border: 1px solid var(--glass-border); width: 85%; max-width: 350px;
+    text-align: center; backdrop-filter: blur(10px);
+}
+.login-input { width: 100%; padding: 15px; margin-bottom: 15px; border-radius: 12px;
+    border: 1px solid var(--glass-border); background: rgba(0,0,0,0.2);
+    color: white; font-family: inherit; box-sizing: border-box; outline: none;
+}
+#mainContent { display: none; padding-bottom: 150px; }
+.side-menu { 
+    position: fixed; top: 0; right: -280px; width: 250px; height: 100%; 
+    background: #1e293b; border-left: 1px solid var(--gold); 
+    transition: 0.4s; z-index: 2000; padding: 40px 20px; 
+    box-shadow: -10px 0 30px rgba(0,0,0,0.5); 
+}
+.side-menu.active { right: 0; }
+.side-menu a { color: white; text-decoration: none; display: block; padding: 15px; border-bottom: 1px solid var(--glass-border); font-weight: bold; }
+.header { background: rgba(15, 23, 42, 0.8); padding: 20px; backdrop-filter: blur(15px); display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass-border); }
+.art-panel { background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02)); padding: 10px 25px; border-radius: 15px; border: 1px solid var(--glass-border); text-align: center; }
+.brand-text h1 { margin: 0; font-size: 1.4rem; font-weight: 900; color: var(--gold); }
+.categories-nav { display: flex; overflow-x: auto; gap: 12px; padding: 10px 20px; scrollbar-width: none; }
+.cat-btn { background: var(--glass); border: 1px solid var(--glass-border); color: #ccc; padding: 10px 22px; border-radius: 12px; cursor: pointer; white-space: nowrap; font-family: inherit; }
+.cat-btn.active { background: var(--gold); color: var(--dark-blue); font-weight: bold; }
+.special-order-btn {
+    background: linear-gradient(90deg, var(--gold), #eab308);
+    color: var(--dark-blue); margin: 15px 20px; padding: 15px;
+    border-radius: 15px; text-align: center; font-weight: 900;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 15px; }
+.card { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 20px; padding: 15px; text-align: center; }
+.add-btn { background: var(--red); border: none; color: white; padding: 10px; border-radius: 10px; width: 100%; margin-top: 10px; font-weight: bold; cursor: pointer; font-family: inherit; }
+.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); display: none; justify-content: center; align-items: center; z-index: 4000; }
+.modal-content { background: #1e293b; width: 90%; max-width: 500px; padding: 25px; border-radius: 25px; border: 1px solid var(--gold); }
+.bottom-nav { position: fixed; bottom: 25px; left: 15px; right: 15px; background: rgba(15, 23, 42, 0.95); border: 1px solid var(--glass-border); border-radius: 20px; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; z-index: 900; }
+.footer-credits { text-align: center; color: #64748b; font-size: 0.7rem; padding: 20px 0; background: rgba(0,0,0,0.2); margin-top: 20px; }
+.admin-delete-btn { background: var(--red); color:white; border:none; padding:5px 10px; border-radius:5px; cursor:pointer; font-size:0.8rem; }
+table { width:100%; border-collapse: collapse; }
+table, th, td { border:1px solid var(--glass-border); padding:5px; text-align:center; font-size:0.8rem; }
+</style>
+</head>
+<body>
+
+<div id="loginPage">
+    <div class="login-card">
+        <div style="font-size: 50px; margin-bottom: 10px;">⚙️</div>
+        <h2>مؤيد للاسبيرات</h2>
+        <input type="text" id="userName" class="login-input" placeholder="الاسم الكامل">
+        <input type="tel" id="userPhone" class="login-input" placeholder="رقم الهاتف">
+        <button onclick="handleLogin()" class="add-btn" style="background: var(--gold); color: var(--dark-blue); padding: 15px;">دخول النظام</button>
+    </div>
+</div>
+
+<div id="mainContent">
+    <div class="side-menu" id="sideMenu">
+        <div style="font-size: 1.2rem; color: var(--gold); text-align: center; margin-bottom: 20px;" id="welcomeUser"></div>
+        <a href="#" onclick="toggleMenu()">🏠 الرئيسية</a>
+        <a href="#" onclick="showCallChoice()">📞 اتصل بنا</a>
+        <a href="#" onclick="logout()" style="color: var(--red);">🚪 تسجيل الخروج</a>
+        <a href="#" id="adminLink" style="display:none; color:var(--gold);" onclick="openAdminModal()">🛠️ لوحة التحكم</a>
+    </div>
+
+    <div class="header">
+        <div class="art-panel">
+            <div class="brand-text"><h1>مؤيد للاسبيرات</h1></div>
+            <div style="font-size: 0.7rem; color: #cbd5e1;" id="displayHeaderPhone"></div>
+        </div>
+        <div onclick="toggleMenu()" style="cursor:pointer; color:var(--gold); font-size: 1.5rem;">☰</div>
+    </div>
+
+    <div class="special-order-btn" onclick="openSpecialModal()">
+        <span>➕</span> طلب قطعة خاصة (غير موجودة بالقائمة)
+    </div>
+
+    <div class="categories-nav">
+        <button class="cat-btn active" onclick="filterCategory('1',this)">🔩 المحرك</button>
+        <button class="cat-btn" onclick="filterCategory('2',this)">🛑 الفرامل</button>
+        <button class="cat-btn" onclick="filterCategory('3',this)">💡 الكهرباء</button>
+        <button class="cat-btn" onclick="filterCategory('4',this)">❄️ التبريد</button>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+
+    <div class="footer-credits">
+        جميع الحقوق محفوظة &copy; 2026 مؤيد للاسبيرات
+    </div>
+
+    <div class="modal" id="specialOrderModal">
+        <div class="modal-content">
+            <h3 style="color: var(--gold); text-align: center;">اكتب اسم القطعة</h3>
+            <input type="text" id="specialItemInput" class="login-input" placeholder="مثلاً: حساس شكمان تويوتا">
+            <button class="add-btn" style="background: var(--gold); color: var(--dark-blue);" onclick="addSpecialItem()">إضافة للطلب</button>
+            <button onclick="closeSpecialModal()" style="background:none; border:none; color:var(--red); width:100%; margin-top:10px; cursor:pointer;">إلغاء</button>
+        </div>
+    </div>
+
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <h2 style="color: var(--gold); text-align: center;">إتمام الطلب</h2>
+            <input type="text" id="custAddress" placeholder="المدينة - الحي" class="login-input">
+            <div id="selectedItemsList" style="font-size: 0.8rem; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 10px; margin-bottom: 10px; max-height: 150px; overflow-y: auto;"></div>
+            <button class="add-btn" style="background: #2ecc71;" onclick="confirmOrder()">تأكيد وإرسال واتساب ✅</button>
+            <button onclick="closeOrderModal()" style="background:none; border:none; color:var(--red); width:100%; margin-top:10px; cursor:pointer;">رجوع</button>
+        </div>
+    </div>
+
+    <div class="modal" id="adminModal">
+        <div class="modal-content">
+            <h3 style="color: var(--gold); text-align: center;">لوحة التحكم - المدير</h3>
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr><th>الاسم</th><th>الهاتف</th><th>العنوان</th><th>القطع</th><th>إجراء</th></tr>
+                    </thead>
+                    <tbody id="adminTableBody"></tbody>
+                </table>
+            </div>
+            <button onclick="closeAdminModal()" style="background:none; border:none; color:var(--red); width:100%; margin-top:10px; cursor:pointer;">إغلاق</button>
+        </div>
+    </div>
+
+    <div class="modal" id="callChoiceModal">
+        <div class="modal-content">
+            <h3 style="color: var(--gold); text-align: center;">اختر طريقة الاتصال</h3>
+            <button class="add-btn" style="background:#25d366; color:white;" onclick="openWhatsApp()">واتساب</button>
+            <button class="add-btn" style="background:#ff3b3b; color:white; margin-top:5px;" onclick="makeCall()">مكالمة</button>
+            <button onclick="closeCallChoice()" style="background:none; border:none; color:var(--red); width:100%; margin-top:10px; cursor:pointer;">إلغاء</button>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div>
+            <span style="font-size: 0.7rem; opacity: 0.7;">القطع المختارة</span>
+            <div style="color:var(--gold); font-size: 1.2rem;"><b id="itemsCount">0</b> قطعة</div>
+        </div>
+        <button onclick="openOrderModal()" style="background:#25d366; color:white; border:none; padding:12px 25px; border-radius:15px; font-weight:900; cursor:pointer; font-family: inherit;">إرسال الطلب</button>
+    </div>
+</div>
+
+<script>
+let currentUser = { name: "", phone: "" };
+let selectedItems = [];
+let allOrders = JSON.parse(localStorage.getItem('mueid_orders')) || [];
+let customerID = "MUEID-" + Math.floor(1000 + Math.random() * 9000);
+const supportPhone = "249118168955";
+
+// المخزون مع السعر والصورة
+let inventory = JSON.parse(localStorage.getItem('mueid_inventory')) || {
+    '1': [{name:"فلتر زيت أصلي", price:5000, img:"https://via.placeholder.com/60"}, {name:"بواجي ليزر", price:12000, img:"https://via.placeholder.com/60"}],
+    '2': [{name:"فحمات سيراميك", price:15000, img:"https://via.placeholder.com/60"}, {name:"هوبات", price:25000, img:"https://via.placeholder.com/60"}],
+    '3': [{name:"بطارية 70A", price:85000, img:"https://via.placeholder.com/60"}, {name:"دينامو شحن", price:45000, img:"https://via.placeholder.com/60"}],
+    '4': [{name:"رديتر ألمنيوم", price:35000, img:"https://via.placeholder.com/60"}, {name:"مضخة ماء", price:18000, img:"https://via.placeholder.com/60"}]
+};
+
+// فحص تسجيل الدخول عند الفتح
+window.onload = function() {
+    const savedUser = localStorage.getItem('mueid_user');
+    if(savedUser) {
+        currentUser = JSON.parse(savedUser);
+        showMainPage();
+    }
+};
+
+function handleLogin() {
+    const name = document.getElementById('userName').value.trim();
+    const phone = document.getElementById('userPhone').value.trim();
+    if(name.length < 3 || phone.length < 10) return alert("يرجى إكمال البيانات");
+    
+    currentUser = { name, phone };
+    localStorage.setItem('mueid_user', JSON.stringify(currentUser));
+    showMainPage();
+}
+
+function showMainPage() {
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('mainContent').style.display = 'block';
+    document.getElementById('displayHeaderPhone').innerText = "📞 " + currentUser.phone;
+    document.getElementById('welcomeUser').innerText = "مرحباً، " + currentUser.name;
+    filterCategory('1', document.querySelector('.cat-btn'));
+    if(currentUser.name.toLowerCase() === "admin") {
+        document.getElementById('adminLink').style.display='block';
+    }
+}
+
+function logout() {
+    localStorage.removeItem('mueid_user');
+    location.reload();
+}
+
+function toggleMenu(){ document.getElementById('sideMenu').classList.toggle('active'); }
+
+function filterCategory(id, btn){
+    document.querySelectorAll(".cat-btn").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    const grid = document.getElementById("productGrid");
+    grid.innerHTML = "";
+    if(inventory[id]) {
+        inventory[id].forEach(item=>{
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `<img src="${item.img}" width="60"><h4 style="font-size:0.8rem; margin:10px 0;">${item.name}<br><span style="font-size:0.7rem; color:#ffb400;">${item.price} SDG</span></h4><button class="add-btn" onclick="addItem('${item.name}')">إضافة</button>`;
+            grid.appendChild(card);
+        });
+    }
+}
+
+function addItem(name){ 
+    selectedItems.push(name); 
+    document.getElementById('itemsCount').innerText = selectedItems.length; 
+}
+
+function openSpecialModal(){ document.getElementById('specialOrderModal').style.display='flex'; }
+function closeSpecialModal(){ document.getElementById('specialOrderModal').style.display='none'; }
+function addSpecialItem(){
+    const item = document.getElementById('specialItemInput').value;
+    if(!item.trim()) return alert("اكتب اسم القطعة أولاً");
+    addItem(item + " (طلب خاص)");
+    document.getElementById('specialItemInput').value = "";
+    closeSpecialModal();
+}
+
+function openOrderModal(){
+    if(selectedItems.length === 0) return alert("السلة فارغة!");
+    document.getElementById('orderModal').style.display='flex';
+    document.getElementById('selectedItemsList').innerHTML = "<b>قائمة الطلب:</b><br>" + selectedItems.join("<br>");
+}
+function closeOrderModal(){ document.getElementById('orderModal').style.display='none'; }
+
+function confirmOrder(){
+    const addr = document.getElementById('custAddress').value.trim();
+    if(!addr) return alert("يرجى كتابة العنوان");
+    
+    const msg = `*طلب جديد - مؤيد للاسبيرات*%0A------------------%0A*رقم العميل:* ${customerID}%0A*الاسم:* ${currentUser.name}%0A*الهاتف:* ${currentUser.phone}%0A*العنوان:* ${addr}%0A------------------%0A*القطع:*%0A- ${selectedItems.join("%0A- ")}%0A------------------`;
+    
+    window.open(`https://wa.me/${supportPhone}?text=${msg}`,'_blank');
+    
+    allOrders.push({name:currentUser.name, phone:currentUser.phone, address:addr, items:[...selectedItems]});
+    localStorage.setItem('mueid_orders', JSON.stringify(allOrders));
+    
+    selectedItems=[]; 
+    document.getElementById('itemsCount').innerText=0;
+    closeOrderModal();
+    alert("تم إرسال طلبك بنجاح!");
+}
+
+function openAdminModal(){
+    const tbody = document.getElementById('adminTableBody');
+    tbody.innerHTML = '';
+    allOrders.forEach((order, idx)=>{
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${order.name}</td><td>${order.phone}</td><td>${order.address}</td><td>${order.items.length}</td><td><button class="admin-delete-btn" onclick="deleteOrder(${idx})">حذف</button></td>`;
+        tbody.appendChild(tr);
+    });
+    document.getElementById('adminModal').style.display='flex';
+}
+function closeAdminModal(){ document.getElementById('adminModal').style.display='none'; }
+function deleteOrder(idx){
+    allOrders.splice(idx,1);
+    localStorage.setItem('mueid_orders', JSON.stringify(allOrders));
+    openAdminModal();
+}
+
+function showCallChoice(){ document.getElementById('callChoiceModal').style.display='flex'; }
+function closeCallChoice(){ document.getElementById('callChoiceModal').style.display='none'; }
+function openWhatsApp(){ window.open(`https://wa.me/${supportPhone}`, '_blank'); }
+function makeCall(){ window.location.href = `tel:+${supportPhone}`; }
+</script>
+</body>
+</html>
